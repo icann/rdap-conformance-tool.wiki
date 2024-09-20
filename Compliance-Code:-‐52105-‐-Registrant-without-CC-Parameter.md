@@ -42,6 +42,8 @@ suite/apartment number, but neither is recommended for use.
 
 ## Using with Unstructured Postal Addresses
 
+*NOTE: Unstructured postal addresses are disallowed by Section 3.8.1 of the Technical Implementation Guide. This information is provided for educational purposes.*
+
 jCard allows the use of unstructured postal addresses, where each line of an address on a postal envelope is separated
 by a newline (`\n`). Here is an example with the "cc" parameter.
 
