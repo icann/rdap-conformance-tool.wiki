@@ -88,7 +88,7 @@ or for thin registries
 java -jar rdapct-1.0.x.jar -c ./rdapct-config.json --gtld-registry --thin --use-rdap-profile-february-2019 https://test.example
 ```
 
-# Testing as gTLD Registrar
+# Testing As a gTLD Registrar
 
 For gTLD registrars, the following parameters are requried:
 * `--gtld-registrar` signifies to test the output for gTLD registrar compliance
