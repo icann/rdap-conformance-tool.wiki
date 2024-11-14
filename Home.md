@@ -47,7 +47,7 @@ directory, and the datasets retrieved from the relevant IANA registries are foun
 
 Queries such as domain, nameserver, entity are supported. Basic search (RFC 7482) is also supported.
 
-## Testing for RFC Compliance
+# Testing for RFC Compliance
 
 By default, the RDAP Conformance Tool tests only for compliance with the IETF RDAP RFCs. To invoke the tool for this purpose, no special parameters are required:
 
@@ -61,7 +61,7 @@ Java method:
 java -jar rdapct-1.0.x.jar -c ./rdapct-config.json https://test.example
 ```
 
-## Testing As a gTLD Registry
+# Testing As a gTLD Registry
 
 For gTLD registries, there are additional parameters to be used:
 * `--gtld-registry` signifies to test the output for gTLD registry compliance
@@ -88,7 +88,7 @@ or for thin registries
 java -jar rdapct-1.0.x.jar -c ./rdapct-config.json --gtld-registry --thin --use-rdap-profile-february-2019 https://test.example
 ```
 
-## Testing as gTLD Registrar
+# Testing as gTLD Registrar
 
 For gTLD registrars, the following parameters are requried:
 * `--gtld-registrar` signifies to test the output for gTLD registrar compliance
