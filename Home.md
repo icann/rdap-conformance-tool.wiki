@@ -7,8 +7,8 @@ An [Online Version](https://webrdapct.icann.org/) is also available for use.
 # Installing and Using
 
 There are two methods for installing and using the RDAP Conformance Tool. The first method uses Docker and the second method uses Java.
-*Please be aware that running these this tool from within the network of a registry, registrar, or RDAP service provider may not
-find problems that are caused by CDNs, proxies, and other network elements.* It is always advised to use this tool from "outside"
+**Please be aware that running these this tool from within the network of a registry, registrar, or RDAP service provider may not
+find problems that are caused by CDNs, proxies, and other network elements.** It is always advised to use this tool from "outside"
 your network. For this reason, an [Online Version](https://webrdapct.icann.org/) is also available for use.
 
 With each method, the RDAP Conformance Tool must be given a full RDAP URL as defined by [RFC 9082](https://datatracker.ietf.org/doc/rfc9082/). For example, if the "base" RDAP URL for a domain registry or registrar is `https://rdap.example` then the complete URL for a domain at that registry or registrar would be `https://rdap.example/domain/example.net`.
