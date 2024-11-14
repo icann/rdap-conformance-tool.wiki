@@ -1,6 +1,51 @@
-Welcome to the rdap-conformance-tool wiki, which documents and explains some of the compliance codes and exit codes from the RDAP Conformance Tool.
+Welcome to the rdap-conformance-tool wiki, which documents how to install and run this tool and explains some of the compliance codes and exit codes from the RDAP Conformance Tool.
 
 Use the sidebar to find a compliance code or exit code.
+
+An [Online Version](https://webrdapct.icann.org/) is also available for use.
+
+# Installing and Using
+
+There are two methods for installing and using the RDAP Conformance Tool. The first method uses Docker and the second method uses Java.
+
+With each method, the RDAP Conformance Tool must be given a full RDAP URL as defined by [RFC 9082](https://datatracker.ietf.org/doc/rfc9082/). For example, if the "base" RDAP URL for a domain registry or registrar is `https://rdap.example` then the complete URL for a domain at that registry or registrar would be `https://rdap.example/domain/example.net`.
+
+## Using with Docker
+
+To use Docker, you must either clone the repository or download the source. This repository contains a Dockerfile which builds an image containing the tool.
+
+To build it, run this command:
+
+    docker buildx build -t [image_name] .
+
+Replace `[image_name]` with a unique memorable name such as `rdapct`. Once the
+image has been built, you can run the tool using
+
+    docker run rdapct ARGS
+
+When run via Docker, a minimal configuration file is used, and the results are
+printed to `STDOUT`.
+
+Datasets are added to the image at build time and are not refreshed, so the image
+should be rebuilt in order to ensure they are up-to-date.
+
+## Using with Java
+
+To use with Java, you must invoke the Java command with options to use the JAR file and the configuration file:
+
+    java -jar rdapct-1.0.jar -c ./rdapct-config.json https://rdap.registry.com/domain/example.com
+
+where rdapct-config.json is the configuration file.
+
+## Getting the Results
+ 
+The tool issues the query specified on the command line, parses the response and tests the response.
+
+The tool will return with exit code 0 if it was able to successfully query the RDAP server, 
+otherwise it will return with a non-zero exit code. The details of the tests are found in the /results 
+directory, and the datasets retrieved from the relevant IANA registries are found in the /datasets directory.
+
+Queries such as domain, nameserver, entity are supported. Basic search (RFC 7482) is also supported.
 
 ## Testing for RFC Compliance
 
