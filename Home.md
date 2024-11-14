@@ -13,9 +13,11 @@ your network. For this reason, an [Online Version](https://webrdapct.icann.org/)
 
 With each method, the RDAP Conformance Tool must be given a full RDAP URL as defined by [RFC 9082](https://datatracker.ietf.org/doc/rfc9082/). For example, if the "base" RDAP URL for a domain registry or registrar is `https://rdap.example` then the complete URL for a domain at that registry or registrar would be `https://rdap.example/domain/example.net`.
 
+The supplied configuration file, `rdapct_config.json` (which can be downloaded from a [release](https://github.com/icann/rdap-conformance-tool/releases)) is configured to instruct the tool to ignore known false positives. Work is in-progress to fix these false positives.
+
 ## Using with Docker
 
-To use Docker, you must either clone the repository or download the source. This repository contains a Dockerfile which builds an image containing the tool.
+To use Docker, you must either download a [source release](https://github.com/icann/rdap-conformance-tool/releases) or clone the repository. This repository contains a Dockerfile which builds an image containing the tool.
 
 To build it, run this command:
 
@@ -34,7 +36,11 @@ should be rebuilt in order to ensure they are up-to-date.
 
 ## Using with Java
 
-To use with Java, you must invoke the Java command with options to use the JAR file and the configuration file:
+To use with Java, you must obtain the rdapct JAR file and a configuration file. Both are available to download
+from a [GitHub Release](https://github.com/icann/rdap-conformance-tool/releases). You may also use Maven to build
+and compile it yourself.
+
+To run the tool, invoke the Java command with the `jar` option referencing the rdapct JAR file and the configuration file:
 
     java -jar rdapct-1.0.jar -c ./rdapct-config.json https://rdap.registry.com/domain/example.com
 
